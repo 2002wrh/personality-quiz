@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="测一测，你的性格像哪位历史人物？">
+<title>测一测 · 人生性格研究所</title>
+<style>
+:root{--ink:#243047;--muted:#68758b;--gold:#c99b55;--paper:#fffdf8;--line:#e9e3d8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f6f0e6,#edf1ef);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);min-height:100vh}
+main{width:min(760px,92%);margin:36px auto 60px}.brand{text-align:center;color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 18px 55px #24304712}
+h1{text-align:center;font-size:clamp(27px,5vw,40px);margin:12px 0;color:#26344b}.sub{text-align:center;color:var(--muted);line-height:1.8;margin:0 auto 26px;max-width:520px}
+.orn{text-align:center;color:var(--gold);font-size:22px;margin:12px}
+button{font:inherit;cursor:pointer}.primary{display:block;margin:24px auto 0;background:var(--ink);color:white;border:0;border-radius:999px;padding:14px 34px;font-weight:700}.primary:hover{background:#3c4c68}
+.note{text-align:center;color:#9299a4;font-size:12px;margin-top:18px}
+.progress-wrap{height:7px;background:#eee9df;border-radius:9px;overflow:hidden;margin:18px 0 28px}.progress{height:100%;width:0;background:var(--gold);transition:width .25s}
+.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.question{font-size:23px;line-height:1.55;margin:18px 0 22px;font-weight:700}
+.options{display:grid;gap:12px}.option{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px 17px;color:var(--ink);line-height:1.5;transition:.15s}.option:hover{border-color:var(--gold);background:#fffaf1}.option:focus{outline:2px solid var(--gold)}
+.result{text-align:center}.symbol{font-size:52px;margin:12px}.result h2{font-size:32px;margin:8px}.tag{display:inline-block;border:1px solid #e5d2b3;color:#9b7138;border-radius:99px;padding:6px 14px;font-size:13px;margin:10px}.desc{line-height:1.9;color:#586579;text-align:left;margin:22px 0}.traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.traits span{background:#f3eee5;border-radius:99px;padding:7px 12px;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:520px){main{margin:18px auto 35px}.card{border-radius:19px}.question{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">PERSONALITY LAB · 人生性格研究所</div>
+  <section class="card" id="home">
+    <div class="orn">✦ ✦ ✦</div>
+    <h1>你的性格像哪位历史人物？</h1>
+    <p class="sub">通过 15 道轻松有趣的问题，看看你的思维方式、处事风格和内在特质，更接近哪一位历史人物。</p>
+    <div class="orn">「以性格为镜，照见自己的另一面。」</div>
+    <button class="primary" id="start">开始测试</button>
+    <p class="note">共 15 题 · 约 3 分钟 · 趣味测试，仅供娱乐</p>
+  </section>
+  <section class="card hidden" id="quiz">
+    <div class="topline"><span id="counter">第 1 / 15 题</span><span id="percent">7%</span></div>
+    <div class="progress-wrap"><div class="progress" id="bar"></div></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+  </section>
+  <section class="card hidden result" id="result">
+    <div class="brand">你的测试结果</div><div class="symbol" id="symbol"></div>
+    <h2 id="person"></h2><div class="tag" id="tag"></div>
+    <p class="desc" id="description"></p><div class="traits" id="traits"></div>
+    <button class="primary" id="again">再测一次</button>
+    <button class="primary" id="share" style="background:#b48a50">复制结果文案</button>
+    <p class="note">本测试为娱乐内容，不代表专业心理测评或历史人物的完整评价。</p>
+  </section>
+</main>
+<script>
+const questions=[
+["遇到一个重要机会，你通常会？",["主动争取，先行动再调整","先收集信息，制定周密计划","考虑团队感受，争取共同支持","跟随直觉，选择最有热情的方向"]],
+["团队遇到困难时，你更像？",["站出来拍板，带大家突破","分析问题，找到最优解","安抚大家，让团队重新团结","跳出惯性，提出新点子"]],
+["你最看重哪种能力？",["决断力","谋略与判断","沟通与凝聚力","创造力与表达力"]],
+["面对批评，你通常会？",["判断是否有用，有则改之","认真分析对方的逻辑","在意关系，也愿意沟通","不太受影响，坚持自己的风格"]],
+["做长期目标时，你更依赖？",["野心和执行力","规划和耐心","伙伴与合作","兴趣和灵感"]],
+["如果意见不合，你会？",["明确表达立场","摆事实讲逻辑","寻找双方都能接受的方案","保留个性，不勉强自己"]],
+["你希望别人怎样评价你？",["有魄力、能成事","聪明、有远见","可靠、值得信任","有才华、很特别"]],
+["面对未知挑战，你会？",["先试了再说","研究清楚再出发","找可靠伙伴一起做","把它当成一次冒险"]],
+["你更喜欢哪种环境？",["目标明确、竞争积极","安静专注、讲究效率","互相支持、氛围融洽","自由开放、鼓励创意"]],
+["当计划被打乱，你会？",["迅速重新安排","评估变化再调整","先稳定大家的情绪","顺势而为，寻找新可能"]],
+["你做决定时最常考虑？",["结果和机会成本","证据与长远影响","对人的影响","内心是否真正喜欢"]],
+["你更擅长？",["推动事情落地","看清复杂问题","协调不同的人","表达想法和感受"]],
+["如果拥有一项优势，你想要？",["掌控局面的能力","洞察趋势的智慧","赢得人心的魅力","自由创造的天赋"]],
+["面对成功，你更倾向于？",["继续挑战更高目标","复盘经验，布局下一步","与重要的人分享","享受过程并寻找新灵感"]],
+["你最不能接受？",["犹豫不决、错失机会","盲目行动、缺乏思考","背信弃义、失去信任","生活乏味、失去自由"]]
+];
+const outcomes=[
+{name:"曹操",icon:"♟",tag:"果敢进取型",desc:"你有较强的行动意识和目标感，面对机会时往往敢于争取。你不太愿意被动等待，重视效率，也愿意承担决策带来的压力。提醒自己：果断之外，也给不同意见留一点空间。",traits:["行动力强","目标导向","敢于决断"]},
+{name:"诸葛亮",icon:"🪶",tag:"谋略规划型",desc:"你习惯先观察、分析，再采取行动。你重视逻辑和长期规划，擅长把复杂问题拆解成可执行的步骤。需要留意的是，计划再周全，也要适时迈出第一步。",traits:["善于分析","深谋远虑","注重细节"]},
+{name:"刘备",icon:"🤝",tag:"凝聚协作型",desc:"你很在意人与人之间的信任，擅长理解他人、协调关系，也愿意为共同目标付出。你知道一个人的力量有限，懂得团结伙伴。别忘了在照顾别人时也表达自己的需求。",traits:["重视信任","善于沟通","团队意识"]},
+{name:"武则天",icon:"👑",tag:"独立领导型",desc:"你有自己的判断，不轻易被外界定义。面对压力时，你倾向于掌握主动权，并努力争取想要的位置。你的优势是独立与韧性，也可以练习在坚持原则的同时保持弹性。",traits:["独立自主","意志坚定","适应力强"]},
+{name:"秦始皇",icon:"🏛️",tag:"秩序执行型",desc:"你重视规则、效率和明确的目标，喜欢把事情组织起来并推动完成。你有较强的系统意识，适合处理需要统筹和执行的任务。记得给变化和不同声音留出空间。",traits:["组织能力","执行导向","重视秩序"]},
+{name:"李白",icon:"🌙",tag:"自由创造型",desc:"你珍视自由、体验和表达，容易被新鲜事物点燃热情。你不喜欢被固定框架束缚，常能从不同角度发现灵感。若能给灵感配上一点持续行动，创意会更容易变成成果。",traits:["想象丰富","热爱自由","表达力强"]}
+];
+let index=0,scores=[0,0,0,0,0,0];
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function render(){let q=questions[index];$("counter").textContent=`第 ${index+1} / ${questions.length} 题`;$("percent").textContent=Math.round((index+1)/questions.length*100)+"%";$("bar").style.width=((index+1)/questions.length*100)+"%";$("question").textContent=q[0];$("options").innerHTML="";q[1].forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=["A. ","B. ","C. ","D. "][i]+v;b.onclick=()=>answer(i);$("options").appendChild(b)})}
+function answer(choice){scores[choice]++;index++;if(index<questions.length)render();else finish()}
+function finish(){let max=Math.max(...scores),winner=scores.indexOf(max),o=outcomes[winner];$("symbol").textContent=o.icon;$("person").textContent=o.name;$("tag").textContent=o.tag;$("description").textContent=o.desc;$("traits").innerHTML=o.traits.map(t=>`<span>${t}</span>`).join("");show("result")}
+$("start").onclick=()=>{index=0;scores=[0,0,0,0,0,0];show("quiz");render()};
+$("again").onclick=()=>{$("start").click()};
+$("share").onclick=async()=>{let t=`我的测试结果是：${$("person").textContent}（${$("tag").textContent}）。快来测测你的性格像哪位历史人物！`;try{await navigator.clipboard.writeText(t);$("share").textContent="已复制！"}catch(e){$("share").textContent=t}};
+</script>
+</body>
+</html>
