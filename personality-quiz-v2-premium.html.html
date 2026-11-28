@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171925">
+<title>灵魂画像 · 深度性格探索</title>
+<style>
+:root{--bg:#11131d;--panel:#1d202c;--gold:#d9bb83;--text:#f5f0e7;--muted:#b9b5bf;--line:#454451}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.app{max-width:720px;min-height:100vh;margin:auto;padding:25px 18px 48px;background:radial-gradient(ellipse at 50% 0%,#393246 0%,#1a1c29 48%,#11131d 100%)}
+.logo{text-align:center;color:var(--gold);letter-spacing:4px;font-size:11px;margin:10px 0 42px}
+.eyebrow{text-align:center;color:var(--gold);font-size:11px;letter-spacing:3px}
+h1{text-align:center;font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.35;margin:18px 0}
+.subtitle{text-align:center;color:var(--muted);font-size:14px;line-height:2}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#b99a68,transparent);margin:24px 0}
+.panel{border:1px solid #514c57;background:#ffffff09;border-radius:17px;padding:21px;margin:20px 0}
+.info,.desc{color:#c9c4ce;font-size:14px;line-height:2}
+.stats{display:flex;justify-content:space-around;text-align:center}
+.stats strong{font-size:22px;color:#f0d6a5}.stats span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+button{font:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:16px;border:0;border-radius:9px;background:linear-gradient(110deg,#c9a66d,#f0d8a7);color:#211c1a;font-weight:700;letter-spacing:2px;margin-top:22px}
+.progress{height:3px;background:#45424a;margin:22px 0 30px}.bar{height:3px;background:var(--gold);width:0;transition:width .25s}
+.number{color:var(--gold);font-size:12px;letter-spacing:2px}.question{font-size:22px;line-height:1.65;margin:22px 0 28px}
+.option{display:block;width:100%;text-align:left;padding:16px;margin:11px 0;border:1px solid #514d59;border-radius:10px;background:#ffffff08;color:var(--text);line-height:1.65}
+.option:active,.option:hover{border-color:var(--gold);background:#d6b77118}
+.small{font-size:12px;color:#aaa8b1;text-align:center;line-height:1.9}
+.result-icon{text-align:center;font-size:52px;margin:22px}.result-title{text-align:center;font-size:29px;color:#e6c68d;font-weight:400}
+.tag{display:inline-block;border:1px solid #a88b60;color:#d9bd8d;padding:6px 12px;border-radius:30px;font-size:12px;margin:5px}
+h3{color:#e3c38c;font-weight:500;letter-spacing:2px;font-size:14px}
+.hidden{display:none!important}.footer{text-align:center;color:#777580;font-size:10px;margin-top:40px;letter-spacing:2px}
+.secondary{width:100%;padding:14px;border:1px solid #9e8968;border-radius:9px;background:transparent;color:var(--gold);margin-top:12px}
+.premium-head{border:1px solid #a88b60;border-radius:14px;padding:18px;margin:20px 0;background:linear-gradient(135deg,#d6b77114,#ffffff05)}
+.premium-label{color:var(--gold);font-size:11px;letter-spacing:2px}
+.report-section{border-bottom:1px solid #454451;padding:17px 0}
+.report-section:last-child{border-bottom:0}
+.report-section h3{margin:0 0 10px}
+.report-section p{margin:0;color:#c9c4ce;font-size:14px;line-height:2;white-space:pre-line}
+.day{padding:12px 0;border-bottom:1px solid #454451}
+.day strong{color:#e3c38c;font-size:13px}.day p{margin:6px 0 0;color:#c9c4ce;font-size:13px;line-height:1.8}
+@media(max-width:380px){h1{font-size:33px}.app{padding-left:15px;padding-right:15px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="logo">A R C H E T Y P E · PERSONALITY LAB</div>
+<section id="home">
+<div class="eyebrow">DISCOVER YOUR INNER WORLD</div>
+<h1>认识自己<br>是一生的浪漫</h1>
+<p class="subtitle">32道深度情境测试<br>探索你的思维方式、情感模式与内在力量</p>
+<div class="rule"></div>
+<div class="panel">
+<div class="eyebrow">THE PERSONALITY TEST</div>
+<h3 style="text-align:center;margin:22px">你的内在性格画像</h3>
+<p class="info">通过日常情境中的选择，观察你更自然的行为倾向，发现自己的优势、关系模式与成长方向。请按照真实的自己作答，没有标准答案。</p>
+<div class="rule"></div>
+<div class="stats"><div><strong>32</strong><span>测试题目</span></div><div><strong>06</strong><span>性格原型</span></div><div><strong>约5分钟</strong><span>完成时间</span></div></div>
+</div>
+<button class="primary" onclick="startQuiz()">开始探索 →</button>
+<p class="small">没有标准答案 · 请按照真实的自己选择</p>
+</section>
+<section id="quiz" class="hidden">
+<div class="eyebrow">YOUR INNER JOURNEY</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="number" id="count"></div><div class="question" id="question"></div><div id="options"></div>
+<p class="small">选择最接近你真实想法的一项</p>
+</section>
+<section id="result" class="hidden">
+<div class="eyebrow">YOUR PERSONALITY PROFILE</div><h1 style="font-size:34px">你的性格画像</h1><div class="rule"></div>
+<div class="result-icon" id="icon"></div><div class="result-title" id="resultName"></div><p class="subtitle" id="resultEn"></p>
+<div class="panel">
+<h3>核心性格解读</h3><p class="desc" id="description"></p><div class="rule"></div>
+<h3>你的主要优势</h3><p class="desc" id="strength"></p><div class="rule"></div>
+<h3>值得关注的成长方向</h3><p class="desc" id="growth"></p><div class="rule"></div>
+<h3>你的性格关键词</h3><div id="tags"></div>
+</div>
+<div class="premium-head"><div class="premium-label">PREMIUM PERSONALITY REPORT</div>
+<h3 style="font-size:17px;line-height:1.7">你的深度性格成长报告</h3>
+<p class="info">从内在驱动力到关系模式，从职场表现到真实生活场景，并附上专属7天成长练习。</p>
+<p class="small">本页面展示完整版报告内容示例，可用于自我探索与成长参考。</p>
+</div>
+<div class="panel" id="fullReport"></div>
+<p class="small">本测试属于自我探索与娱乐性参考工具，不是临床心理诊断或标准化心理测量。报告内容为一般性建议，不代表对个人的确定判断。</p>
+<button class="primary" onclick="restartQuiz()">重新测试</button>
+<button class="secondary" onclick="window.print()">打印 / 保存结果</button>
+</section>
+<div class="footer">PERSONALITY LAB · KNOW YOURSELF</div>
+</div>
+<script>
+const types=[
+{name:"深度洞察者",en:"THE DEEP OBSERVER",icon:"✧",desc:"你习惯观察世界，也习惯思考世界。比起表面的热闹，你更在意事情背后的逻辑、意义与联系。你常能注意到别人忽略的细节。",strength:"独立思考、分析能力、观察敏锐，善于发现问题的本质。",growth:"不要让过度思考代替行动。试着表达自己的想法，也给自己一些不必追求完美的空间。",tags:["理性","敏锐","独立","深度"]},
+{name:"温暖共情者",en:"THE EMPATHIC CONNECTOR",icon:"♡",desc:"你对情绪和人际关系有较高的敏感度。你在意他人的感受，容易察觉气氛变化，也愿意给予理解和支持。你重视真诚的连接。",strength:"共情能力、倾听能力、亲和力与关系协调能力。",growth:"关心别人时，也不要忽略自己的需求。学会适当拒绝，不必承担所有人的情绪。",tags:["温柔","共情","真诚","连接"]},
+{name:"自由探索者",en:"THE FREE EXPLORER",icon:"✦",desc:"你喜欢新鲜感、变化与未知。固定模式容易让你感到受限，而新的体验会激发热情。你愿意尝试不同的道路。",strength:"适应能力、好奇心、开放思维与探索精神。",growth:"兴趣广泛是优势，但持续投入同样重要。为真正重视的目标建立稳定节奏。",tags:["自由","好奇","开放","冒险"]},
+{name:"果断行动者",en:"THE DECISIVE ACHIEVER",icon:"◆",desc:"你倾向于把想法变成行动。面对目标时，你更愿意寻找解决办法，而不是长时间停留在犹豫之中。你重视效率与成果。",strength:"执行力、决断力、目标感与解决问题的能力。",growth:"行动之前适当停下来思考，也要关注过程中的情绪和身边人的感受。",tags:["行动","效率","目标","担当"]},
+{name:"灵感创造者",en:"THE CREATIVE VISIONARY",icon:"✺",desc:"你拥有丰富的想象力，喜欢用自己的方式表达观点。你容易从普通事物中获得灵感，也希望生活保留独特性和创造空间。",strength:"创造力、表达能力、想象力、审美与创新意识。",growth:"灵感需要落地。把创意拆分成具体步骤，让想法有机会真正成为作品。",tags:["创意","表达","想象","独特"]},
+{name:"稳定守护者",en:"THE STEADY GUARDIAN",icon:"❖",desc:"你重视可靠、秩序与长期关系。面对变化时，你往往先考虑风险和现实条件。你希望自己和身边的人拥有稳定而安心的生活。",strength:"责任感、耐心、可靠性与规划能力。",growth:"稳定不代表不能改变。适度接受不确定性，也许会发现新的可能。",tags:["稳重","可靠","耐心","责任"]}
+];
+const reports=[
+{sections:[
+["核心画像","你倾向于先理解，再判断；先观察，再行动。你重视信息的完整性，也希望自己的结论经得起推敲。你并非冷漠，而是习惯通过思考建立安全感。"],
+["内在驱动力","你真正渴望的是理解事物的本质与掌握自己的判断。面对复杂问题时，拆解、归纳和建立逻辑会让你感到踏实。"],
+["思维与决策模式","你擅长发现细节、比较证据和预判风险。需要留意的是，信息搜集可能不断延长，导致迟迟不开始。可以给决策设置截止时间：先获得足够信息，再用小行动验证。"],
+["亲密关系","你可能更习惯用分析和解决问题表达关心，但伴侣有时需要的只是倾听与情绪回应。尝试先问一句“你现在希望我听你说，还是一起想办法？”"],
+["社交与沟通","你偏好有内容、有深度的交流，不一定享受持续的寒暄。表达观点时，可以先给结论，再补充理由，让别人更容易跟上你的思路。"],
+["职场表现","适合研究、分析、策略、内容梳理、产品判断等需要专注和洞察的任务。团队协作中，要避免只在脑中完成推演却没有及时同步进度。"],
+["潜在盲区","过度思考、对自己要求过高、把情绪暂时搁置。思考是优势，但不能成为推迟尝试的理由。"],
+["生活场景案例","例如团队要推出一个新项目，你可能先发现需求、流程和风险中的漏洞。你的提醒能减少返工；更进一步的做法，是同时提出一个低成本试行方案，让洞察转化为进展。"]
+],days:["写下一个最近反复思考的问题，只列出最关键的三个未知点。","为这个问题设定一个20分钟的信息搜集上限。","不追求完美，完成一个可以验证想法的小动作。","找一个可信任的人，练习把自己的观点说出来。","遇到情绪时，先写下“我现在感受到什么”，暂不急着分析原因。","复盘一次行动：哪些判断准确，哪些需要新证据？","总结一个可重复使用的决策流程。"]},
+{sections:[
+["核心画像","你容易注意到他人的情绪变化，也重视关系中的信任与回应。你希望身边的人被理解、被接纳，常愿意成为那个可靠的倾听者。"],
+["内在驱动力","你在意人与人之间真实的连接。被需要、被信任，以及看到关系因为沟通而变得更好，会给你带来意义感。"],
+["思维与决策模式","你会自然考虑不同人的立场，有助于协调关系；但有时可能为了避免冲突而延迟表达真实意见。练习把“照顾他人”与“牺牲自己”区分开。"],
+["亲密关系","你愿意付出，也期待情感回应。不要只靠猜测对方是否在意你，试着清楚表达自己的需要，例如“我希望这件事上你能多给我一点回应”。"],
+["社交与沟通","倾听是你的优势，但你不必承担每个人的情绪。遇到超出能力范围的倾诉，可以温和地说明自己愿意陪伴，但暂时无法替对方解决问题。"],
+["职场表现","适合客户沟通、团队协作、服务支持、教育培训、人际协调等场景。要留意隐形劳动过多、难以拒绝额外任务的问题。"],
+["潜在盲区","过度迁就、边界模糊、把别人的情绪当成自己的责任。善良不意味着必须随时在线。"],
+["生活场景案例","朋友深夜向你倾诉，你可能放下自己的安排陪伴很久。可以先确认对方是否安全、是否需要具体帮助，再说明自己能陪伴到什么时间，并鼓励对方寻求更多支持。"]
+],days:["记录今天一次想答应却其实不愿意的请求。","练习用“我现在不方便，但可以……”表达边界。","倾听别人时，先问对方需要倾听还是建议。","安排一段不服务任何人的个人时间。","明确说出一个自己的真实需求。","回顾一段关系：付出与回应是否相对平衡？","写下三条今后愿意坚持的个人边界。"]},
+{sections:[
+["核心画像","你容易被新鲜事物点燃，对未知保持好奇。你喜欢尝试、体验和探索不同路径，不愿让生活长期停留在单一模式里。"],
+["内在驱动力","自主感与可能性对你很重要。你希望自己有选择空间，能不断接触新事物，并按照兴趣调整方向。"],
+["思维与决策模式","你擅长快速联想、看到替代方案，也能适应变化。挑战在于兴趣切换较快，长期目标可能被新点子打断。"],
+["亲密关系","你需要空间，也希望关系保持新鲜。提前沟通独处时间、共同体验和承诺边界，能减少对方把你的自由需求误解为疏远。"],
+["社交与沟通","你常能带来新话题和新体验，容易与不同背景的人交流。要注意重要承诺需要跟进，别让热情停留在口头计划。"],
+["职场表现","适合探索型项目、创意发想、市场调研、内容尝试和变化较多的工作。把大目标拆成短周期交付，有助于稳定产出。"],
+["潜在盲区","开始很多、完成较少；把重复练习误认为限制；在遇到困难时误以为兴趣已经消失。"],
+["生活场景案例","你同时想到做短视频、学设计和尝试副业。与其全部启动，不如选一个两周内能交付的小项目，完成后再决定是否扩展。"]
+],days:["列出最近最想做的三个方向，只选一个作为本周主线。","把主线拆成一个30分钟内能完成的动作。","连续投入25分钟，不切换到新点子。","记录一个让你分心的新想法，先放入稍后清单。","完成一个可展示的小成果。","向一个人展示成果并收集反馈。","复盘：什么让你持续投入？下一周保留一个固定时段。"]},
+{sections:[
+["核心画像","你倾向于把目标转化为行动，面对问题时会寻找解决路径。你重视效率、进度和结果，也愿意承担责任推动事情向前。"],
+["内在驱动力","完成目标、产生实际影响和看到事情取得进展，会让你感到有掌控感。你通常不喜欢长期停留在空谈阶段。"],
+["思维与决策模式","你擅长抓重点、排优先级和快速决策。需要留意的是，速度可能压缩了倾听与复核的空间。重大决定可以增加一次短暂的风险检查。"],
+["亲密关系","你可能习惯用解决问题表达关心，但对方未必总需要方案。先确认情绪，再讨论行动；也要给关系留出不以效率为目标的相处时间。"],
+["社交与沟通","表达直接、推进力强，适合明确任务和责任。沟通时补充背景、解释原因，并邀请他人提出异议，会让合作更稳固。"],
+["职场表现","适合项目推进、运营管理、目标导向型任务和需要快速处理问题的场景。要避免长期过载，也不要把所有事情都揽到自己身上。"],
+["潜在盲区","急于求成、对慢节奏缺乏耐心、忽略团队感受，以及把自我价值过度绑定在成绩上。"],
+["生活场景案例","团队项目进度落后，你可能马上重新分工并设定节点。推进之外，再花几分钟听取成员遇到的实际障碍，通常能减少反复催促和执行阻力。"]
+],days:["写下本周最重要的一个结果，而不是十个待办。","把结果拆成三个可检查的里程碑。","做决定前，主动听取一个不同意见。","完成任务后给自己安排真正的休息。","练习一次先倾听、后给建议的沟通。","检查当前承担的任务，删去或委派一项低优先级工作。","复盘效率与关系：哪些推进方式值得保留，哪些需要调整？"]},
+{sections:[
+["核心画像","你容易从日常细节中捕捉灵感，喜欢表达独特观点，也希望拥有创造空间。你看重想象力、审美和作品所承载的个人意义。"],
+["内在驱动力","创造与表达让你感到鲜活。你希望自己的想法不只是重复已有答案，而是能形成有辨识度的作品或体验。"],
+["思维与决策模式","你擅长联想、组合和提出新角度。创意阶段不妨保持开放，但进入执行阶段后，需要明确范围、时间和完成标准。"],
+["亲密关系","你希望被理解，也希望自己的独特性被尊重。表达感受时尽量具体，不要期待对方仅凭暗示就完全理解你的想法。"],
+["社交与沟通","你能带来新鲜观点和有趣表达。分享创意时，若能同时说明它解决什么问题、下一步如何尝试，会更容易获得支持。"],
+["职场表现","适合内容创作、设计、品牌表达、策划、产品创新等需要想象与表达的场景。建立作品归档和交付节奏，能让创意积累成长期能力。"],
+["潜在盲区","灵感多但收尾困难、过度追求独特、对反馈过于敏感，或在创作初期就苛求成品质量。"],
+["生活场景案例","你想到一个短视频系列主题，脑中已有很多画面。先完成一条60秒的试播内容，比不断完善整季设想更能检验创意是否有效。"]
+],days:["收集三个灵感，并选一个最容易完成的。","写出作品的一句话目标和目标受众。","制作粗糙但完整的第一版，不在细节上停留。","请一位可信任的人给出一条具体反馈。","根据反馈只修改最重要的三个地方。","发布、展示或交付一个小成果。","复盘创作流程，建立下一次可复用的模板。"]},
+{sections:[
+["核心画像","你重视可靠、秩序与长期积累。面对变化时会先考虑现实条件和风险，希望把事情安排妥当，也愿意为重要的人和目标持续负责。"],
+["内在驱动力","安全感、稳定关系和可预期的进展对你很重要。你相信持续投入能建立值得信赖的生活基础。"],
+["思维与决策模式","你擅长规划、检查细节和坚持执行。需要留意的是，过度谨慎可能让你错过合理的尝试机会。可以用小规模试验降低改变的风险。"],
+["亲密关系","你常通过守约、照顾和承担责任表达爱。也要记得表达情绪与欣赏，不要只让对方从你的付出中猜测心意。"],
+["社交与沟通","你通常可靠、守时、值得托付。面对临时变化时，试着先讨论可调整的部分，而不是立刻把变化视为失控。"],
+["职场表现","适合流程管理、行政支持、质量检查、长期运营和需要细致跟进的任务。主动提出改进建议，能让可靠进一步转化为影响力。"],
+["潜在盲区","过度承担、害怕犯错、习惯维持熟悉方式，以及把休息看成不负责任。"],
+["生活场景案例","团队沿用旧流程多年，你发现其中有低效环节。可以先提出一个范围很小、可随时恢复原状的试点，用数据判断是否值得推广。"]
+],days:["选一件一直想改变但迟迟没动的低风险小事。","写下最担心的结果，以及真实发生的可能性。","设计一个可逆的小实验，限定时间和成本。","向他人提出一个改进建议。","为自己安排一段不承担任务的休息时间。","尝试一种新的做事方法，并记录效果。","复盘：哪些稳定习惯值得保留，哪些规则可以更新？"]}
+];
+const questions=[
+["面对一个陌生问题，你通常会？",["先分析原因和规律","先感受它带来的影响","尝试不同方法看看","马上找一个办法解决"],[0,1,2,3]],
+["周末突然空闲，你更想？",["找个安静的时间独处思考","和重要的人聊聊天","去一个没去过的地方","安排一件想完成的事"],[0,1,2,3]],
+["团队遇到困难，你会？",["梳理问题的关键所在","先了解大家的感受","提出不一样的新思路","推动大家尽快行动"],[0,1,4,3]],
+["看到一件有趣的东西，你会？",["研究它背后的原理","想想它让人有什么感受","联想到新的创意","考虑它能解决什么问题"],[0,1,4,3]],
+["朋友向你倾诉，你通常会？",["帮他理清事情的脉络","认真倾听并理解情绪","分享不同角度的看法","一起讨论下一步怎么办"],[0,1,2,3]],
+["做重要决定时，你更依赖？",["事实、逻辑和分析","内心感受与价值判断","直觉和各种可能性","目标、效率与可执行性"],[0,1,4,3]],
+["旅行时你更喜欢？",["了解当地文化和历史","和同行的人共享时光","自由探索未知路线","提前规划好行程"],[0,1,2,5]],
+["面对截止日期，你通常？",["先弄清楚要求和标准","考虑这件事对他人的影响","寻找更有趣的完成方式","制定计划并按时推进"],[0,1,4,3]],
+["别人误解你时，你更可能？",["解释事实和自己的逻辑","在意彼此是否受到伤害","换一种表达方式沟通","直接说明立场并解决问题"],[0,1,4,3]],
+["你最享受哪种成就感？",["终于理解一个复杂问题","让重要的人感到被支持","创造出独特的新东西","完成一个有挑战的目标"],[0,1,4,3]],
+["生活发生变化时，你会？",["先观察并理解变化原因","关注身边人的适应情况","把它看成新的探索机会","尽快建立新的秩序"],[0,1,2,5]],
+["在一群人中，你通常？",["安静观察并适时发言","留意每个人的状态","提出有趣的话题和点子","组织讨论并推动进展"],[0,1,4,3]],
+["你更喜欢哪种工作方式？",["独立研究、深入思考","合作交流、彼此支持","灵活自由、不断尝试","目标明确、步骤清晰"],[0,1,2,3]],
+["遇到冲突时，你首先希望？",["弄清楚分歧的根源","让双方都能被理解","寻找新的解决角度","尽快找到可执行的方案"],[0,1,4,3]],
+["你对未来的期待更接近？",["拥有持续学习和思考的空间","拥有温暖稳定的关系","拥有丰富多彩的体验","实现清晰而重要的目标"],[0,1,2,3]],
+["面对新技能，你倾向于？",["先理解原理再练习","找人交流、互相鼓励","边玩边试、自由摸索","制定训练计划持续练习"],[0,1,2,3]],
+["当计划被打乱，你会？",["分析发生了什么","先照顾自己和他人的情绪","把变化变成新的机会","迅速调整安排"],[0,1,2,3]],
+["你最不喜欢哪种状态？",["没有思考空间、只做表面工作","关系冷漠、缺乏理解","生活重复、没有新鲜感","目标模糊、事情没有进展"],[0,1,2,3]],
+["别人向你征求意见，你会？",["提供客观分析","先确认对方真正需要什么","提出多种可能性","给出明确可行的建议"],[0,1,4,3]],
+["你更愿意被评价为？",["有思想、有洞察力","温暖、值得信赖","有创造力、很特别","有能力、能把事做好"],[0,1,4,3]],
+["整理自己的生活时，你更看重？",["信息清晰、思路有序","让自己和家人舒适","保留变化和自由空间","规律、稳定、可掌控"],[0,1,2,5]],
+["面对陌生人，你通常？",["先观察再决定如何交流","主动感受对方是否自在","对新的人和故事感到好奇","自然直接地开启交流"],[0,1,2,3]],
+["如果有一整天自由时间，你会？",["阅读、研究感兴趣的主题","陪伴在乎的人","尝试一项新体验或创作","完成一直想做的计划"],[0,1,2,3]],
+["你更相信哪句话？",["理解越深，判断越清晰","善意和理解能连接彼此","可能性总比想象中更多","持续行动会带来改变"],[0,1,2,3]],
+["当别人犯错时，你更倾向于？",["分析错误出现的原因","考虑对方当时的处境","思考能否换种方式处理","明确指出并一起修正"],[0,1,4,3]],
+["你理想中的家或空间是？",["安静、有书和思考的角落","温暖、适合相聚交流","有个性、能自由创作","整洁、实用、井然有序"],[0,1,4,5]],
+["面对长期目标，你通常？",["不断研究和优化方法","希望有人同行和支持","根据兴趣不断探索调整","拆分步骤并持续执行"],[0,1,2,3]],
+["你最容易被什么打动？",["深刻的观点和洞见","真诚的关怀与善意","大胆新颖的想法","坚韧可靠的行动"],[0,1,4,3]],
+["当你感到压力时，你更需要？",["独处并理清思绪","得到理解和陪伴","暂时换个环境体验新事物","列出问题并逐项解决"],[0,1,2,3]],
+["你更愿意把时间花在？",["学习、思考和理解世界","经营关系、照顾重要的人","探索、体验和创造","建设目标、改善现实"],[0,1,2,3]],
+["你希望自己未来更加强大的是？",["判断力与洞察力","情绪理解与沟通能力","创造力与适应能力","执行力与领导能力"],[0,1,4,3]],
+["回顾过去，你最认可自己的？",["愿意独立思考、不盲从","愿意理解和支持他人","敢于尝试不同的可能","能承担责任并坚持到底"],[0,1,2,3]]
+];
+let current=0,scores=[0,0,0,0,0,0];
+function show(id){["home","quiz","result"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden");}
+function startQuiz(){current=0;scores=[0,0,0,0,0,0];show("quiz");renderQuestion();}
+function renderQuestion(){
+const q=questions[current];document.getElementById("count").textContent="QUESTION "+String(current+1).padStart(2,"0")+" / 32";
+document.getElementById("bar").style.width=((current+1)/questions.length*100)+"%";document.getElementById("question").textContent=q[0];
+const box=document.getElementById("options");box.innerHTML="";
+q[1].forEach((label,index)=>{const b=document.createElement("button");b.className="option";b.type="button";b.textContent=["A","B","C","D"][index]+"　"+label;b.addEventListener("click",()=>choose(q[2][index]));box.appendChild(b);});
+}
+function choose(i){scores[i]++;current++;if(current<questions.length)renderQuestion();else showResult();}
+function showResult(){
+let winner=0;for(let i=1;i<scores.length;i++)if(scores[i]>scores[winner])winner=i;
+const t=types[winner];document.getElementById("icon").textContent=t.icon;document.getElementById("resultName").textContent=t.name;
+document.getElementById("resultEn").textContent=t.en;document.getElementById("description").textContent=t.desc;
+document.getElementById("strength").textContent=t.strength;document.getElementById("growth").textContent=t.growth;
+const tags=document.getElementById("tags");tags.innerHTML="";t.tags.forEach(w=>{const s=document.createElement("span");s.className="tag";s.textContent=w;tags.appendChild(s);});
+const report=reports[winner];const container=document.getElementById("fullReport");container.innerHTML="";
+report.sections.forEach(([heading,body])=>{const section=document.createElement("div");section.className="report-section";const h=document.createElement("h3");h.textContent=heading;const p=document.createElement("p");p.textContent=body;section.append(h,p);container.appendChild(section);});
+const h=document.createElement("h3");h.textContent="专属7天成长训练";container.appendChild(h);
+report.days.forEach((task,i)=>{const d=document.createElement("div");d.className="day";const strong=document.createElement("strong");strong.textContent="DAY "+(i+1);const p=document.createElement("p");p.textContent=task;d.append(strong,p);container.appendChild(d);});
+show("result");window.scrollTo(0,0);
+}
+function restartQuiz(){startQuiz();window.scrollTo(0,0);}
+</script>
+</body>
+</html>
