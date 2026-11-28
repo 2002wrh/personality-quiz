@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171925">
+<title>灵魂画像 · 深度性格探索</title>
+<style>
+:root{--bg:#11131d;--panel:#1d202c;--gold:#d9bb83;--text:#f5f0e7;--muted:#b9b5bf;--line:#454451}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.app{max-width:680px;min-height:100vh;margin:auto;padding:28px 20px 48px;background:radial-gradient(ellipse at 50% 0%,#393246 0%,#1a1c29 48%,#11131d 100%)}
+.logo{text-align:center;color:var(--gold);letter-spacing:4px;font-size:11px;margin:10px 0 54px}
+.eyebrow{text-align:center;color:var(--gold);font-size:11px;letter-spacing:3px}
+h1{text-align:center;font-family:Georgia,serif;font-weight:400;font-size:42px;line-height:1.35;margin:18px 0}
+.subtitle{text-align:center;color:var(--muted);font-size:14px;line-height:2}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#b99a68,transparent);margin:27px 0}
+.panel{border:1px solid #514c57;background:#ffffff09;border-radius:17px;padding:23px;margin:23px 0}
+.info,.desc{color:#c9c4ce;font-size:14px;line-height:2}
+.stats{display:flex;justify-content:space-around;text-align:center}
+.stats strong{font-size:22px;color:#f0d6a5}
+.stats span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+button{font:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:17px;border:0;border-radius:9px;background:linear-gradient(110deg,#c9a66d,#f0d8a7);color:#211c1a;font-weight:700;letter-spacing:2px;margin-top:25px}
+.progress{height:3px;background:#45424a;margin:22px 0 30px}
+.bar{height:3px;background:var(--gold);width:0;transition:width .25s}
+.number{color:var(--gold);font-size:12px;letter-spacing:2px}
+.question{font-size:23px;line-height:1.65;margin:22px 0 28px}
+.option{display:block;width:100%;text-align:left;padding:17px 16px;margin:12px 0;border:1px solid #514d59;border-radius:10px;background:#ffffff08;color:var(--text);line-height:1.65}
+.option:active,.option:hover{border-color:var(--gold);background:#d6b77118}
+.small{font-size:12px;color:#aaa8b1;text-align:center;line-height:1.9}
+.result-icon{text-align:center;font-size:55px;margin:25px}
+.result-title{text-align:center;font-size:30px;color:#e6c68d;font-weight:400}
+.tag{display:inline-block;border:1px solid #a88b60;color:#d9bd8d;padding:6px 12px;border-radius:30px;font-size:12px;margin:5px}
+h3{color:#e3c38c;font-weight:500;letter-spacing:2px;font-size:14px}
+.hidden{display:none!important}
+.footer{text-align:center;color:#777580;font-size:10px;margin-top:45px;letter-spacing:2px}
+.secondary{width:100%;padding:14px;border:1px solid #9e8968;border-radius:9px;background:transparent;color:var(--gold);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="logo">A R C H E T Y P E · PERSONALITY LAB</div>
+
+  <section id="home">
+    <div class="eyebrow">DISCOVER YOUR INNER WORLD</div>
+    <h1>认识自己<br>是一生的浪漫</h1>
+    <p class="subtitle">32道深度情境测试<br>探索你的思维方式、情感模式与内在力量</p>
+    <div class="rule"></div>
+    <div class="panel">
+      <div class="eyebrow">THE PERSONALITY TEST</div>
+      <h3 style="text-align:center;margin:22px">你的内在性格画像</h3>
+      <p class="info">通过日常情境中的选择，观察你更自然的行为倾向，发现自己的优势、关系模式与成长方向。请按照真实的自己作答，没有标准答案。</p>
+      <div class="rule"></div>
+      <div class="stats">
+        <div><strong>32</strong><span>测试题目</span></div>
+        <div><strong>06</strong><span>性格原型</span></div>
+        <div><strong>约5分钟</strong><span>完成时间</span></div>
+      </div>
+    </div>
+    <button class="primary" onclick="startQuiz()">开始探索 →</button>
+    <p class="small">没有标准答案 · 请按照真实的自己选择</p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="eyebrow">YOUR INNER JOURNEY</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="number" id="count"></div>
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <p class="small">选择最接近你真实想法的一项</p>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="eyebrow">YOUR PERSONALITY PROFILE</div>
+    <h1 style="font-size:35px">你的性格画像</h1>
+    <div class="rule"></div>
+    <div class="result-icon" id="icon"></div>
+    <div class="result-title" id="resultName"></div>
+    <p class="subtitle" id="resultEn"></p>
+    <div class="panel">
+      <h3>核心性格解读</h3><p class="desc" id="description"></p>
+      <div class="rule"></div>
+      <h3>你的主要优势</h3><p class="desc" id="strength"></p>
+      <div class="rule"></div>
+      <h3>值得关注的成长方向</h3><p class="desc" id="growth"></p>
+      <div class="rule"></div>
+      <h3>你的性格关键词</h3><div id="tags"></div>
+    </div>
+    <p class="small">本测试属于自我探索与娱乐性参考工具，不是临床心理诊断或标准化心理测量。</p>
+    <button class="primary" onclick="restartQuiz()">重新测试</button>
+    <button class="secondary" onclick="window.print()">打印 / 保存结果</button>
+  </section>
+  <div class="footer">PERSONALITY LAB · KNOW YOURSELF</div>
+</div>
+
+<script>
+const types = [
+ {name:"深度洞察者",en:"THE OBSERVER",icon:"✧",desc:"你习惯观察世界，也习惯思考世界。比起表面的热闹，你更在意事情背后的逻辑、意义与联系。你常能注意到别人忽略的细节。",strength:"独立思考、分析能力、观察敏锐，善于发现问题的本质。",growth:"不要让过度思考代替行动。试着表达自己的想法，也给自己一些不必追求完美的空间。",tags:["理性","敏锐","独立","深度"]},
+ {name:"温暖共情者",en:"THE EMPATH",icon:"♡",desc:"你对情绪和人际关系有较高的敏感度。你在意他人的感受，容易察觉气氛变化，也愿意给予理解和支持。你重视真诚的连接。",strength:"共情能力、倾听能力、亲和力与关系协调能力。",growth:"关心别人时，也不要忽略自己的需求。学会适当拒绝，不必承担所有人的情绪。",tags:["温柔","共情","真诚","连接"]},
+ {name:"自由探索者",en:"THE EXPLORER",icon:"✦",desc:"你喜欢新鲜感、变化与未知。固定模式容易让你感到受限，而新的体验会激发热情。你愿意尝试不同的道路。",strength:"适应能力、好奇心、开放思维与探索精神。",growth:"兴趣广泛是优势，但持续投入同样重要。为真正重视的目标建立稳定节奏。",tags:["自由","好奇","开放","冒险"]},
+ {name:"果断行动者",en:"THE ACHIEVER",icon:"◆",desc:"你倾向于把想法变成行动。面对目标时，你更愿意寻找解决办法，而不是长时间停留在犹豫之中。你重视效率与成果。",strength:"执行力、决断力、目标感与解决问题的能力。",growth:"行动之前适当停下来思考，也要关注过程中的情绪和身边人的感受。",tags:["行动","效率","目标","担当"]},
+ {name:"灵感创造者",en:"THE CREATOR",icon:"✺",desc:"你拥有丰富的想象力，喜欢用自己的方式表达观点。你容易从普通事物中获得灵感，也希望生活保留独特性和创造空间。",strength:"创造力、表达能力、想象力、审美与创新意识。",growth:"灵感需要落地。把创意拆分成具体步骤，让想法有机会真正成为作品。",tags:["创意","表达","想象","独特"]},
+ {name:"稳定守护者",en:"THE ANCHOR",icon:"❖",desc:"你重视可靠、秩序与长期关系。面对变化时，你往往先考虑风险和现实条件。你希望自己和身边的人拥有稳定而安心的生活。",strength:"责任感、耐心、可靠性与规划能力。",growth:"稳定不代表不能改变。适度接受不确定性，也许会发现新的可能。",tags:["稳重","可靠","耐心","责任"]}
+];
+
+// 每题四个选项分别对应六种性格原型中的一种；累计选择次数最多者为主结果。
+const questions = [
+ ["面对一个陌生问题，你通常会？",["先分析原因和规律","先感受它带来的影响","尝试不同方法看看","马上找一个办法解决"],[0,1,2,3]],
+ ["周末突然空闲，你更想？",["找个安静的时间独处思考","和重要的人聊聊天","去一个没去过的地方","安排一件想完成的事"],[0,1,2,3]],
+ ["团队遇到困难，你会？",["梳理问题的关键所在","先了解大家的感受","提出不一样的新思路","推动大家尽快行动"],[0,1,4,3]],
+ ["看到一件有趣的东西，你会？",["研究它背后的原理","想想它让人有什么感受","联想到新的创意","考虑它能解决什么问题"],[0,1,4,3]],
+ ["朋友向你倾诉，你通常会？",["帮他理清事情的脉络","认真倾听并理解情绪","分享不同角度的看法","一起讨论下一步怎么办"],[0,1,2,3]],
+ ["做重要决定时，你更依赖？",["事实、逻辑和分析","内心感受与价值判断","直觉和各种可能性","目标、效率与可执行性"],[0,1,4,3]],
+ ["旅行时你更喜欢？",["了解当地文化和历史","和同行的人共享时光","自由探索未知路线","提前规划好行程"],[0,1,2,5]],
+ ["面对截止日期，你通常？",["先弄清楚要求和标准","考虑这件事对他人的影响","寻找更有趣的完成方式","制定计划并按时推进"],[0,1,4,3]],
+ ["别人误解你时，你更可能？",["解释事实和自己的逻辑","在意彼此是否受到伤害","换一种表达方式沟通","直接说明立场并解决问题"],[0,1,4,3]],
+ ["你最享受哪种成就感？",["终于理解一个复杂问题","让重要的人感到被支持","创造出独特的新东西","完成一个有挑战的目标"],[0,1,4,3]],
+ ["生活发生变化时，你会？",["先观察并理解变化原因","关注身边人的适应情况","把它看成新的探索机会","尽快建立新的秩序"],[0,1,2,5]],
+ ["在一群人中，你通常？",["安静观察并适时发言","留意每个人的状态","提出有趣的话题和点子","组织讨论并推动进展"],[0,1,4,3]],
+ ["你更喜欢哪种工作方式？",["独立研究、深入思考","合作交流、彼此支持","灵活自由、不断尝试","目标明确、步骤清晰"],[0,1,2,3]],
+ ["遇到冲突时，你首先希望？",["弄清楚分歧的根源","让双方都能被理解","寻找新的解决角度","尽快找到可执行的方案"],[0,1,4,3]],
+ ["你对未来的期待更接近？",["拥有持续学习和思考的空间","拥有温暖稳定的关系","拥有丰富多彩的体验","实现清晰而重要的目标"],[0,1,2,3]],
+ ["面对新技能，你倾向于？",["先理解原理再练习","找人交流、互相鼓励","边玩边试、自由摸索","制定训练计划持续练习"],[0,1,2,3]],
+ ["当计划被打乱，你会？",["分析发生了什么","先照顾自己和他人的情绪","把变化变成新的机会","迅速调整安排"],[0,1,2,3]],
+ ["你最不喜欢哪种状态？",["没有思考空间、只做表面工作","关系冷漠、缺乏理解","生活重复、没有新鲜感","目标模糊、事情没有进展"],[0,1,2,3]],
+ ["别人向你征求意见，你会？",["提供客观分析","先确认对方真正需要什么","提出多种可能性","给出明确可行的建议"],[0,1,4,3]],
+ ["你更愿意被评价为？",["有思想、有洞察力","温暖、值得信赖","有创造力、很特别","有能力、能把事做好"],[0,1,4,3]],
+ ["整理自己的生活时，你更看重？",["信息清晰、思路有序","让自己和家人舒适","保留变化和自由空间","规律、稳定、可掌控"],[0,1,2,5]],
+ ["面对陌生人，你通常？",["先观察再决定如何交流","主动感受对方是否自在","对新的人和故事感到好奇","自然直接地开启交流"],[0,1,2,3]],
+ ["如果有一整天自由时间，你会？",["阅读、研究感兴趣的主题","陪伴在乎的人","尝试一项新体验或创作","完成一直想做的计划"],[0,1,2,3]],
+ ["你更相信哪句话？",["理解越深，判断越清晰","善意和理解能连接彼此","可能性总比想象中更多","持续行动会带来改变"],[0,1,2,3]],
+ ["当别人犯错时，你更倾向于？",["分析错误出现的原因","考虑对方当时的处境","思考能否换种方式处理","明确指出并一起修正"],[0,1,4,3]],
+ ["你理想中的家或空间是？",["安静、有书和思考的角落","温暖、适合相聚交流","有个性、能自由创作","整洁、实用、井然有序"],[0,1,4,5]],
+ ["面对长期目标，你通常？",["不断研究和优化方法","希望有人同行和支持","根据兴趣不断探索调整","拆分步骤并持续执行"],[0,1,2,3]],
+ ["你最容易被什么打动？",["深刻的观点和洞见","真诚的关怀与善意","大胆新颖的想法","坚韧可靠的行动"],[0,1,4,3]],
+ ["当你感到压力时，你更需要？",["独处并理清思绪","得到理解和陪伴","暂时换个环境体验新事物","列出问题并逐项解决"],[0,1,2,3]],
+ ["你更愿意把时间花在？",["学习、思考和理解世界","经营关系、照顾重要的人","探索、体验和创造","建设目标、改善现实"],[0,1,2,3]],
+ ["你希望自己未来更加强大的是？",["判断力与洞察力","情绪理解与沟通能力","创造力与适应能力","执行力与领导能力"],[0,1,4,3]],
+ ["回顾过去，你最认可自己的？",["愿意独立思考、不盲从","愿意理解和支持他人","敢于尝试不同的可能","能承担责任并坚持到底"],[0,1,2,3]]
+];
+
+let current = 0;
+let scores = [0,0,0,0,0,0];
+
+function show(id){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+}
+function startQuiz(){
+  current = 0;
+  scores = [0,0,0,0,0,0];
+  show("quiz");
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = questions[current];
+  document.getElementById("count").textContent = "QUESTION " + String(current+1).padStart(2,"0") + " / 32";
+  document.getElementById("bar").style.width = ((current+1)/questions.length*100) + "%";
+  document.getElementById("question").textContent = q[0];
+  const box = document.getElementById("options");
+  box.innerHTML = "";
+  q[1].forEach((label,index)=>{
+    const button = document.createElement("button");
+    button.className = "option";
+    button.type = "button";
+    button.textContent = ["A","B","C","D"][index] + "　" + label;
+    button.addEventListener("click",()=>choose(q[2][index]));
+    box.appendChild(button);
+  });
+}
+function choose(typeIndex){
+  scores[typeIndex]++;
+  current++;
+  if(current < questions.length) renderQuestion();
+  else showResult();
+}
+function showResult(){
+  let winner = 0;
+  for(let i=1;i<scores.length;i++) if(scores[i]>scores[winner]) winner=i;
+  const t = types[winner];
+  document.getElementById("icon").textContent = t.icon;
+  document.getElementById("resultName").textContent = t.name;
+  document.getElementById("resultEn").textContent = t.en;
+  document.getElementById("description").textContent = t.desc;
+  document.getElementById("strength").textContent = t.strength;
+  document.getElementById("growth").textContent = t.growth;
+  const tags = document.getElementById("tags");
+  tags.innerHTML = "";
+  t.tags.forEach(word=>{
+    const span=document.createElement("span");
+    span.className="tag";
+    span.textContent=word;
+    tags.appendChild(span);
+  });
+  show("result");
+}
+function restartQuiz(){startQuiz();}
+</script>
+</body>
+</html>
